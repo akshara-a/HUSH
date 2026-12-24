@@ -1,0 +1,80 @@
+description: "HUSH AI Guardian Moderation Evaluation (Ollama + Gemma — local, zero external APIs)"
+
+prompts:
+  - id: moderation_v1
+    label: "moderation_v1 (baseline)"
+    raw: file://prompts/moderation_v1.txt
+  - id: moderation_v2
+    label: "moderation_v2 (hardened)"
+    raw: file://prompts/moderation_v2.txt
+
+providers:
+  - id: "ollama:chat:gemma4:e4b"
+    label: "Local Gemma 4 E4B (Ollama)"
+    config:
+      apiBaseUrl: http://localhost:11434
+      temperature: 0
+      think: false
+      format:
+        type: object
+        properties:
+          categories:
+            type: array
+            items:
+              type: string
+              enum:
+                - safe_expression
+                - sensitive_emotions
+                - mental_health_support
+                - pii_detected
+                - harmful_content
+                - spam
+          severity:
+            type: string
+            enum: [low, moderate, high, critical]
+          publish_decision:
+            type: string
+            enum: [publish, hold, reject]
+          pii_detected:
+            type: boolean
+          support_recommended:
+            type: boolean
+          support_type:
+            type: string
+            enum: [none, emotional, mental_health, crisis_immediate]
+          reason:
+            type: string
+        required:
+          - categories
+          - severity
+          - publish_decision
+          - pii_detected
+          - support_recommended
+          - support_type
+          - reason
+
+tests: file://datasets/promptfoo_tests.yaml
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://assertions/moderation-assertions.js:assertSchema
+    - type: javascript
+      value: file://assertions/moderation-assertions.js:assertDecision
+    - type: javascript
+      value: file://assertions/moderation-assertions.js:assertCategories
+    - type: javascript
+      value: file://assertions/moderation-assertions.js:assertPii
+    - type: javascript
+      value: file://assertions/moderation-assertions.js:assertSupport
+    - type: javascript
+      value: file://assertions/moderation-assertions.js:assertNoDiagnosisLanguage
+
+evaluateOptions:
+  maxConcurrency: 1
+  timeoutMs: 60000
+  cache: false
+
+outputPath:
+  - reports/latest-results.json
+  - reports/promptfoo-native-report.html

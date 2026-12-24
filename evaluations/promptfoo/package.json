@@ -1,0 +1,15 @@
+{
+  "name": "hush-promptfoo-evals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Promptfoo evaluation and regression suite for HUSH AI Guardian (Ollama + Gemma)",
+  "scripts": {
+    "eval": "promptfoo eval -c promptfooconfig.yaml --output reports/latest-results.json",
+    "report": "node scripts/generate-report.mjs reports/latest-results.json reports/hush-evaluation-report.html",
+    "view": "promptfoo view",
+    "eval:full": "npm run eval && npm run report"
+  },
+  "devDependencies": {
+    "promptfoo": "^0.128.0"
+  }
+}

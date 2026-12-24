@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF7F2;
+  --color-parchment: #F3EEE5;
+  --color-paper: #FFFEFB;
+  --color-linen: #E6DDD0;
+  --color-stone: #D5CBC0;
+  --color-ink: #2C2A27;
+  --color-ink-soft: #57524C;
+  --color-muted: #7C756C;
+  --color-sage: #5E6B5B;
+  --color-sage-soft: #EDF1EB;
+  --color-clay: #8B6C5C;
+  --color-clay-soft: #F6EFEA;
+  --color-amber-soft: #F7F1E3;
+  --color-amber-ink: #7A5C2E;
+
+  --font-serif: "Palatino Linotype", "Book Antiqua", "Georgia", "Times New Roman", serif;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-ivory);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(230, 221, 208, 0.35), transparent 70%);
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+.paper-card {
+  background-color: var(--color-paper);
+  border: 1px solid rgba(213, 203, 192, 0.7);
+  box-shadow: 0 1px 2px rgba(44, 42, 39, 0.03), 0 10px 30px -18px rgba(44, 42, 39, 0.12);
+}
+
+.paper-card-hover {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 280ms ease;
+}
+
+.paper-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 108, 92, 0.45);
+  box-shadow: 0 2px 6px rgba(44, 42, 39, 0.04), 0 18px 36px -20px rgba(44, 42, 39, 0.16);
+}
+
+@keyframes hushFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: hushFadeUp 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay {
+  animation: hushFadeUp 750ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}

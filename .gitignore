@@ -1,0 +1,55 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+*.user
+*.pfx
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.jks
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# .NET / Visual Studio
+bin/
+obj/
+TestResults/
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+logs/
+
+# Node / Angular / Testing
+node_modules/
+dist/
+.angular/
+out-tsc/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# Promptfoo raw/temp outputs (may contain machine metadata)
+evaluations/promptfoo/reports/latest-results.json
+evaluations/promptfoo/reports/promptfoo-native-report.html
+evaluations/promptfoo/reports/*verify*.json
+evaluations/promptfoo/.promptfoo/
+
+# OS / IDE / Misc
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.bak
+*.tmp

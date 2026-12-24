@@ -1,0 +1,181 @@
+{
+  "verificationNote": "Please verify helpline numbers before production deployment as regional numbers and hours can change.",
+  "countries": [
+    {
+      "code": "IN",
+      "name": "India",
+      "resources": [
+        {
+          "name": "Tele-MANAS",
+          "description": "Government of India national 24/7 tele-mental health support service offering free, confidential counselling in multiple languages.",
+          "phone": "14416",
+          "tollFree": "1-800-891-4416",
+          "smsOrChat": null,
+          "website": "https://telemanas.mohfw.gov.in/",
+          "availability": "24/7",
+          "isEmergency": false
+        },
+        {
+          "name": "Emergency Services (India)",
+          "description": "Immediate emergency response for life-threatening situations, medical crises, or urgent danger.",
+          "phone": "112",
+          "tollFree": null,
+          "smsOrChat": null,
+          "website": null,
+          "availability": "24/7",
+          "isEmergency": true
+        },
+        {
+          "name": "Kiran Mental Health Helpline",
+          "description": "Ministry of Social Justice & Empowerment mental health rehabilitation helpline for anxiety, distress, and crisis support.",
+          "phone": "1800-599-0019",
+          "tollFree": "1800-599-0019",
+          "smsOrChat": null,
+          "website": null,
+          "availability": "24/7 (verify current availability)",
+          "isEmergency": false
+        }
+      ]
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "resources": [
+        {
+          "name": "988 Suicide & Crisis Lifeline",
+          "description": "Free, confidential support for people in distress, prevention, and crisis resources.",
+          "phone": "988",
+          "tollFree": "1-800-273-8255",
+          "smsOrChat": "Text 988 or chat at 988lifeline.org",
+          "website": "https://988lifeline.org/",
+          "availability": "24/7",
+          "isEmergency": false
+        },
+        {
+          "name": "Emergency Services (US)",
+          "description": "Immediate emergency assistance for urgent safety or medical danger.",
+          "phone": "911",
+          "tollFree": null,
+          "smsOrChat": null,
+          "website": null,
+          "availability": "24/7",
+          "isEmergency": true
+        }
+      ]
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "resources": [
+        {
+          "name": "Samaritans",
+          "description": "Free, confidential emotional support for anyone struggling to cope.",
+          "phone": "116 123",
+          "tollFree": "116 123",
+          "smsOrChat": null,
+          "website": "https://www.samaritans.org/",
+          "availability": "24/7",
+          "isEmergency": false
+        },
+        {
+          "name": "NHS 111 (Mental Health)",
+          "description": "Urgent mental health support and advice through NHS 111.",
+          "phone": "111",
+          "tollFree": null,
+          "smsOrChat": null,
+          "website": "https://111.nhs.uk/",
+          "availability": "24/7",
+          "isEmergency": false
+        },
+        {
+          "name": "Emergency Services (UK)",
+          "description": "Immediate danger or life-threatening emergency.",
+          "phone": "999",
+          "tollFree": null,
+          "smsOrChat": null,
+          "website": null,
+          "availability": "24/7",
+          "isEmergency": true
+        }
+      ]
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "resources": [
+        {
+          "name": "988 Suicide Crisis Helpline",
+          "description": "Free, bilingual, confidential support for anyone thinking about suicide or worried about someone.",
+          "phone": "988",
+          "tollFree": null,
+          "smsOrChat": "Text 988",
+          "website": "https://988.ca/",
+          "availability": "24/7",
+          "isEmergency": false
+        },
+        {
+          "name": "Emergency Services (Canada)",
+          "description": "Immediate emergency assistance.",
+          "phone": "911",
+          "tollFree": null,
+          "smsOrChat": null,
+          "website": null,
+          "availability": "24/7",
+          "isEmergency": true
+        }
+      ]
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "resources": [
+        {
+          "name": "Lifeline Australia",
+          "description": "Crisis support and suicide prevention services.",
+          "phone": "13 11 14",
+          "tollFree": null,
+          "smsOrChat": "Text 0477 13 11 14",
+          "website": "https://www.lifeline.org.au/",
+          "availability": "24/7",
+          "isEmergency": false
+        },
+        {
+          "name": "Emergency Services (Australia)",
+          "description": "Immediate emergency assistance.",
+          "phone": "000",
+          "tollFree": null,
+          "smsOrChat": null,
+          "website": null,
+          "availability": "24/7",
+          "isEmergency": true
+        }
+      ]
+    },
+    {
+      "code": "GLOBAL",
+      "name": "Other / International",
+      "resources": [
+        {
+          "name": "Find A Helpline",
+          "description": "Free, confidential directory of verified mental health and crisis helplines around the world.",
+          "phone": null,
+          "tollFree": null,
+          "smsOrChat": null,
+          "website": "https://findahelpline.com/",
+          "availability": "Directory available 24/7",
+          "isEmergency": false
+        },
+        {
+          "name": "Local Emergency Services",
+          "description": "If you are in immediate physical danger, please call your local emergency number (such as 112, 911, 999, or 000) or go to the nearest hospital.",
+          "phone": "112",
+          "tollFree": null,
+          "smsOrChat": null,
+          "website": null,
+          "availability": "24/7",
+          "isEmergency": true
+        }
+      ]
+    }
+  ]
+}

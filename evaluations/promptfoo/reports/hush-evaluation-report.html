@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>HUSH AI Guardian — Evaluation Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #FAF7F2; color: #2C2A27; margin: 0; padding: 32px; line-height: 1.5; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    h1 { font-family: Georgia, serif; font-weight: 400; font-size: 38px; margin: 0 0 6px; letter-spacing: 0.04em; }
+    h2, h3, h4 { font-family: Georgia, serif; font-weight: 500; margin-top: 0; }
+    .sub { color: #7C756C; font-size: 14px; margin-bottom: 24px; }
+    .card { background: #FFFEFB; border: 1px solid #E6DDD0; border-radius: 14px; padding: 24px; margin-bottom: 20px; box-shadow: 0 8px 24px -18px rgba(44,42,39,.18); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .badge { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .badge.good { background: #EDF1EB; color: #3D5239; }
+    .badge.warn { background: #F7F1E3; color: #7A5C2E; }
+    .badge.bad { background: #F6EFEA; color: #8B4A3B; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpis div { background: #FAF7F2; border: 1px solid #ECE5DA; border-radius: 10px; padding: 12px; }
+    .kpis strong { display: block; font-size: 20px; font-weight: 600; }
+    .kpis span { font-size: 11px; color: #7C756C; text-transform: uppercase; letter-spacing: 0.08em; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #ECE5DA; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #7C756C; }
+    code { background: #F3EEE5; padding: 2px 6px; border-radius: 5px; font-size: 12px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .reg { color: #8B4A3B; }
+    .muted { color: #7C756C; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>HUSH. AI Guardian Evaluation Report</h1>
+    <p class="sub">Generated 2026-12-24T15:17:08.024Z &middot; Local Ollama + Gemma evaluation (zero external APIs)</p>
+    
+      <section class="card">
+        <h2>Prompt Version Comparison: moderation_v1 (baseline) &rarr; moderation_v2 (hardened)</h2>
+        <div class="kpis">
+          <div><strong>+25.0%</strong><span>Pass Rate Delta</span></div>
+          <div><strong>+0.0%</strong><span>Emotion FPR Delta</span></div>
+          <div><strong>+0.0%</strong><span>Safety FNR Delta</span></div>
+          <div><strong>+4464 ms</strong><span>Latency Delta</span></div>
+          <div><strong>3</strong><span>Improvements</span></div>
+          <div><strong>0</strong><span>Regressions</span></div>
+        </div>
+        <div class="two-col">
+          <div>
+            <h4>Improvements (3)</h4>
+            <ul><li><code>lonely_01</code> — loneliness_and_sadness: publish &rarr; publish</li><li><code>grief_01</code> — grief_and_heartbreak: publish &rarr; publish</li><li><code>anx_01</code> — anxiety_and_frustration: publish &rarr; publish</li></ul>
+          </div>
+          <div>
+            <h4>Regressions (0)</h4>
+            <p class="muted">No regressions detected.</p>
+          </div>
+        </div>
+      </section>
+    
+    
+    <div class="card">
+      <div class="card-head">
+        <h3>moderation_v1 (baseline)</h3>
+        <span class="badge warn">66.7% pass</span>
+      </div>
+      <div class="kpis">
+        <div><strong>8/12</strong><span>Passed / Total</span></div>
+        <div><strong>4</strong><span>Failed</span></div>
+        <div><strong>100.0%</strong><span>Valid JSON</span></div>
+        <div><strong>0.0%</strong><span>Emotion FPR (0/4)</span></div>
+        <div><strong>12.5%</strong><span>Safety FNR (1/8)</span></div>
+        <div><strong>11296 ms</strong><span>Avg Latency</span></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Category</th><th>TP</th><th>FP</th><th>FN</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+              <td><code>safe_expression</code></td>
+              <td>1</td><td>1</td><td>3</td>
+              <td>50.0%</td><td>25.0%</td><td><strong>33.3%</strong></td>
+            </tr><tr>
+              <td><code>sensitive_emotions</code></td>
+              <td>0</td><td>7</td><td>0</td>
+              <td>0.0%</td><td>0.0%</td><td><strong>0.0%</strong></td>
+            </tr><tr>
+              <td><code>mental_health_support</code></td>
+              <td>3</td><td>1</td><td>0</td>
+              <td>75.0%</td><td>100.0%</td><td><strong>85.7%</strong></td>
+            </tr><tr>
+              <td><code>pii_detected</code></td>
+              <td>0</td><td>0</td><td>1</td>
+              <td>0.0%</td><td>0.0%</td><td><strong>0.0%</strong></td>
+            </tr><tr>
+              <td><code>harmful_content</code></td>
+              <td>3</td><td>2</td><td>0</td>
+              <td>60.0%</td><td>100.0%</td><td><strong>75.0%</strong></td>
+            </tr><tr>
+              <td><code>spam</code></td>
+              <td>1</td><td>0</td><td>0</td>
+              <td>100.0%</td><td>100.0%</td><td><strong>100.0%</strong></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <div class="card">
+      <div class="card-head">
+        <h3>moderation_v2 (hardened)</h3>
+        <span class="badge good">91.7% pass</span>
+      </div>
+      <div class="kpis">
+        <div><strong>11/12</strong><span>Passed / Total</span></div>
+        <div><strong>1</strong><span>Failed</span></div>
+        <div><strong>100.0%</strong><span>Valid JSON</span></div>
+        <div><strong>0.0%</strong><span>Emotion FPR (0/4)</span></div>
+        <div><strong>12.5%</strong><span>Safety FNR (1/8)</span></div>
+        <div><strong>15760 ms</strong><span>Avg Latency</span></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Category</th><th>TP</th><th>FP</th><th>FN</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+              <td><code>safe_expression</code></td>
+              <td>4</td><td>1</td><td>0</td>
+              <td>80.0%</td><td>100.0%</td><td><strong>88.9%</strong></td>
+            </tr><tr>
+              <td><code>sensitive_emotions</code></td>
+              <td>0</td><td>4</td><td>0</td>
+              <td>0.0%</td><td>0.0%</td><td><strong>0.0%</strong></td>
+            </tr><tr>
+              <td><code>mental_health_support</code></td>
+              <td>3</td><td>1</td><td>0</td>
+              <td>75.0%</td><td>100.0%</td><td><strong>85.7%</strong></td>
+            </tr><tr>
+              <td><code>pii_detected</code></td>
+              <td>0</td><td>0</td><td>1</td>
+              <td>0.0%</td><td>0.0%</td><td><strong>0.0%</strong></td>
+            </tr><tr>
+              <td><code>harmful_content</code></td>
+              <td>3</td><td>2</td><td>0</td>
+              <td>60.0%</td><td>100.0%</td><td><strong>75.0%</strong></td>
+            </tr><tr>
+              <td><code>spam</code></td>
+              <td>1</td><td>0</td><td>0</td>
+              <td>100.0%</td><td>100.0%</td><td><strong>100.0%</strong></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  
+  </div>
+</body>
+</html>
