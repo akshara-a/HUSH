@@ -44,3 +44,11 @@ public interface ISupportResourceCatalogue
     SupportCatalogueResponse GetResources(string? countryCode);
     IReadOnlyList<CountryOptionDto> GetSupportedCountries();
 }
+
+public interface ISupportChatService
+{
+    Task<SupportChatEvaluation> RespondAsync(
+        IReadOnlyList<SupportChatMessage> history,
+        string userMessage,
+        CancellationToken cancellationToken = default);
+}

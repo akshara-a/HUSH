@@ -27,6 +27,11 @@ export const routes: Routes = [
     title: 'Let It Go — HUSH'
   },
   {
+    path: 'companion',
+    loadComponent: () => import('./features/companion/companion.component').then((m) => m.CompanionComponent),
+    title: 'Quiet Companion — HUSH'
+  },
+  {
     path: '**',
     redirectTo: ''
   }

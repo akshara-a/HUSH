@@ -108,6 +108,16 @@ try
                     Window = TimeSpan.FromMinutes(1),
                     QueueLimit = 0
                 }));
+
+        options.AddPolicy("support-chat", context =>
+            RateLimitPartition.GetFixedWindowLimiter(
+                partitionKey: GetPartitionKey(context, rateLimitKey),
+                factory: _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = 15,
+                    Window = TimeSpan.FromMinutes(1),
+                    QueueLimit = 0
+                }));
     });
 
     var app = builder.Build();

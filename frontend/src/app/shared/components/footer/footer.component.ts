@@ -19,6 +19,7 @@ import { RouterLink } from '@angular/router';
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
           <a routerLink="/write" class="hover:text-ink transition-colors">Write a letter</a>
           <a routerLink="/wall" class="hover:text-ink transition-colors">Anonymous wall</a>
+          <a routerLink="/companion" class="hover:text-ink transition-colors">Quiet chat</a>
         </div>
       </div>
     </footer>

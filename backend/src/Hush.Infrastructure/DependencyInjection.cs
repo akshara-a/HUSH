@@ -52,6 +52,13 @@ public static class DependencyInjection
             client.Timeout = TimeSpan.FromSeconds(Math.Clamp(opts.TimeoutSeconds + 5, 10, 130));
         });
 
+        services.AddHttpClient<ISupportChatService, OllamaSupportChatService>((sp, client) =>
+        {
+            var opts = configuration.GetSection(OllamaOptions.SectionName).Get<OllamaOptions>() ?? new OllamaOptions();
+            client.BaseAddress = new Uri(opts.BaseUrl.TrimEnd('/') + "/");
+            client.Timeout = TimeSpan.FromSeconds(Math.Clamp(opts.TimeoutSeconds + 5, 10, 130));
+        });
+
         services.Configure<ExpirationOptions>(configuration.GetSection(ExpirationOptions.SectionName));
         services.AddSingleton<LetterExpirationBackgroundService>();
         services.AddHostedService(sp => sp.GetRequiredService<LetterExpirationBackgroundService>());

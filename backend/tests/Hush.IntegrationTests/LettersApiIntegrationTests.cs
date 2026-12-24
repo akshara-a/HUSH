@@ -27,6 +27,20 @@ public sealed class StubModerationService : IModerationService
         => Task.FromResult(Handler(title, content));
 }
 
+public sealed class StubSupportChatService : ISupportChatService
+{
+    public Task<SupportChatEvaluation> RespondAsync(
+        IReadOnlyList<SupportChatMessage> history,
+        string userMessage,
+        CancellationToken cancellationToken = default)
+        => Task.FromResult(new SupportChatEvaluation(
+            true,
+            "I hear you. Taking a quiet breath right now is okay.",
+            true,
+            SupportType.Emotional,
+            10));
+}
+
 public sealed class HushApiFactory : WebApplicationFactory<Program>
 {
     private readonly string _dbName = $"hush-it-{Guid.NewGuid()}";
@@ -42,11 +56,13 @@ public sealed class HushApiFactory : WebApplicationFactory<Program>
             services.RemoveAll<HushDbContext>();
             services.RemoveAll<IHushDbContext>();
             services.RemoveAll<IModerationService>();
+            services.RemoveAll<ISupportChatService>();
 
             services.AddDbContext<HushDbContext>(options =>
                 options.UseInMemoryDatabase(_dbName));
             services.AddScoped<IHushDbContext>(sp => sp.GetRequiredService<HushDbContext>());
             services.AddSingleton<IModerationService>(Moderation);
+            services.AddSingleton<ISupportChatService, StubSupportChatService>();
         });
     }
 }
@@ -185,5 +201,20 @@ public sealed class LettersApiIntegrationTests : IClassFixture<HushApiFactory>
             Theme: null));
 
         Assert.Equal(HttpStatusCode.BadRequest, resp.StatusCode);
+    }
+
+    [Fact]
+    public async Task SupportChat_ReturnsAnonymousReplyAndRedactsPii()
+    {
+        var resp = await _client.PostAsJsonAsync("/api/support/chat", new SupportChatRequest(
+            Message: "Feeling lonely tonight. Email synthetic.chat@example.com",
+            History: []));
+
+        Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
+        var body = await resp.Content.ReadFromJsonAsync<SupportChatResponse>();
+        Assert.NotNull(body);
+        Assert.NotEmpty(body.Reply);
+        Assert.True(body.PiiRedacted);
+        Assert.True(body.SupportRecommended);
     }
 }

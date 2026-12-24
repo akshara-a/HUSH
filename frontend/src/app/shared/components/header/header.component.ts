@@ -15,12 +15,18 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           HUSH.
         </a>
 
-        <nav class="flex items-center gap-6 text-sm text-ink-soft" aria-label="Primary navigation">
+        <nav class="flex items-center gap-5 sm:gap-6 text-sm text-ink-soft" aria-label="Primary navigation">
           <a
             routerLink="/wall"
             routerLinkActive="text-ink font-medium"
             class="hover:text-ink transition-colors">
             Read
+          </a>
+          <a
+            routerLink="/companion"
+            routerLinkActive="text-ink font-medium"
+            class="hover:text-ink transition-colors">
+            Quiet Chat
           </a>
           <a
             routerLink="/write"

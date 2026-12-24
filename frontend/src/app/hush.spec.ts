@@ -5,6 +5,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { LandingComponent } from './features/landing/landing.component';
 import { WritingRoomComponent } from './features/writing-room/writing-room.component';
 import { SupportPanelComponent } from './shared/components/support-panel/support-panel.component';
+import { CompanionComponent } from './features/companion/companion.component';
 
 describe('HUSH frontend components', () => {
   it('renders the landing page heading and CTAs', async () => {
@@ -56,5 +57,20 @@ describe('HUSH frontend components', () => {
 
     expect(text).toContain('immediate danger');
     expect(text).toContain('not a replacement for professional mental health care');
+  });
+
+  it('renders the anonymous companion with privacy note and starter prompts', async () => {
+    await TestBed.configureTestingModule({
+      imports: [CompanionComponent],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(CompanionComponent);
+    fixture.detectChanges();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+
+    expect(text).toContain('Anonymous & ephemeral');
+    expect(text).toContain('not a therapist or medical service');
+    expect(text).toContain('I feel lonely tonight.');
   });
 });

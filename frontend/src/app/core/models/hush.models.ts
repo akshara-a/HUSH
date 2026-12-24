@@ -140,6 +140,24 @@ export interface SupportCatalogueResponse {
   availableCountries: CountryOption[];
 }
 
+export interface SupportChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface SupportChatRequest {
+  message: string;
+  history: SupportChatMessage[];
+}
+
+export interface SupportChatResponse {
+  reply: string;
+  supportRecommended: boolean;
+  supportType: SupportType;
+  piiRedacted: boolean;
+  degraded: boolean;
+}
+
 export function formatThemeLabel(theme: string | null | undefined): string {
   if (!theme) return 'Unspoken';
   const match = THEME_OPTIONS.find((t) => t.value === theme.toLowerCase());
