@@ -2,7 +2,9 @@
 
 HUSH is an anonymous expression and local AI safety platform built with **Angular 21**, **Tailwind CSS v4**, **ASP.NET Core (.NET 8)**, **PostgreSQL (EF Core)**, **Ollama + Gemma**, and **Promptfoo**.
 
-No accounts. No likes or popularity counts. No comments. No external LLM calls. Published letters dissolve automatically after **48 hours**.
+It includes an anonymous 48-hour letter sanctuary, local AI Guardian moderation, country-selectable mental health resources, and **HUSH Companion** — an anonymous, stateless local support chatbot.
+
+No accounts. No likes or popularity counts. No comments. No external LLM calls. Published letters dissolve automatically after **48 hours**, and chat messages are never saved.
 
 ---
 
@@ -13,14 +15,14 @@ HUSH/
 ├── backend/                     # ASP.NET Core Clean Architecture (CQRS + MediatR + EF Core + Serilog)
 │   ├── src/
 │   │   ├── Hush.Domain/         # Entities, enums, privacy/retention invariants
-│   │   ├── Hush.Application/    # Commands, queries, validators, DTOs, interfaces
-│   │   ├── Hush.Infrastructure/ # PostgreSQL DbContext & migrations, Ollama/Gemma guardian,
+│   │   ├── Hush.Application/    # Commands, queries, validators, DTOs, interfaces (incl. SupportChat)
+│   │   ├── Hush.Infrastructure/ # PostgreSQL DbContext & migrations, Ollama/Gemma guardian & companion,
 │   │   │                        # PII detector/redactor, support catalogue, expiry BackgroundService
-│   │   └── Hush.Api/            # REST controllers, rate limiting, security headers, middleware
+│   │   └── Hush.Api/            # REST controllers (/api/letters, /api/support/chat), rate limiting, CSP
 │   └── tests/
-│       ├── Hush.UnitTests/      # Parser, PII, lifecycle, expiry, contract tests
+│       ├── Hush.UnitTests/      # Parser, PII, lifecycle, expiry, contract, and support chat tests
 │       └── Hush.IntegrationTests/ # End-to-end API integration tests
-├── frontend/                    # Angular 21 standalone + Tailwind CSS v4 (mobile-first)
+├── frontend/                    # Angular 21 standalone + Tailwind CSS v4 (incl. /companion Quiet Chat)
 ├── evaluations/
 │   └── promptfoo/               # Independent Promptfoo evaluation suite (60 synthetic test cases)
 ├── docs/                        # Architecture, privacy/security, deployment, helpline verification
@@ -98,13 +100,24 @@ Open `http://localhost:4200` (API requests to `/api` are automatically proxied t
 
 ---
 
+## HUSH Companion (Anonymous Support Chat)
+
+Available at `http://localhost:4200/companion` (API: `POST /api/support/chat`).
+
+- **Zero persistence:** Lives only in browser tab memory; cleared on refresh, navigation, or **Clear & forget**. Nothing is saved to PostgreSQL, `localStorage`, cookies, or logs.
+- **100% local AI:** Uses the same local Ollama + Gemma model (`gemma4:e4b`). No external LLM APIs.
+- **Safety-first guardrails:** Redacts PII in memory before calling Gemma, wraps user text as untrusted input, validates strict JSON (`{ reply, support_recommended, support_type }`), never diagnoses or prescribes, rate-limits to 15 messages/minute, and deterministically triggers the support panel (`crisis_immediate`) on immediate distress keywords.
+
+---
+
 ## How to Test Fully
 
 ### 1. Automated Backend Tests (Unit + Integration)
-Covers schema validation, fail-closed Ollama failures/timeouts/malformed JSON, deterministic PII redaction, owner deletion tokens, anti-enumeration `DELETE`, CSP header, support catalogue, 48-hour expiry, and full API lifecycle.
+Covers schema validation, fail-closed Ollama failures/timeouts/malformed JSON, deterministic PII redaction, owner deletion tokens, anti-enumeration `DELETE`, CSP header, support catalogue, anonymous support chat, 48-hour expiry, and full API lifecycle.
 ```powershell
 dotnet test backend\Hush.sln
 ```
+*(Current suite: **33** unit tests + **6** integration tests.)*
 
 ### 2. Automated Frontend Build & Component Tests
 ```powershell
@@ -112,6 +125,7 @@ cd frontend
 npm.cmd run build
 npm.cmd test
 ```
+*(Current suite: **4** Vitest component tests, incl. `CompanionComponent`.)*
 
 ### 3. Manual End-to-End Browser Checklist (`http://localhost:4200`)
 With Ollama, API, and frontend running:
@@ -123,6 +137,7 @@ With Ollama, API, and frontend running:
 6. **Mental health support flow** — Submit a letter expressing distress/hopelessness → verify it is **held** off the wall, the compassionate support panel appears, and selecting **India** displays **Tele-MANAS (`14416` / `1-800-891-4416`)** and **Emergency (`112`)**.
 7. **Owner early deletion** — Open a letter you published from the same browser → click **Remove my letter** → verify it returns `204` and disappears from `/wall`.
 8. **Fail-closed safety (Ollama stopped)** — Stop Ollama (or point `Ollama__BaseUrl` to an unused port) and submit a letter → verify it is **held**, never published.
+9. **Quiet Companion (`/companion`)** — Open **Quiet Chat** → send a calm message and confirm a gentle local reply → send a distress message containing a synthetic email and verify PII redaction notice + `SupportPanel` with India helplines appear → click **Clear & forget** (or refresh) and confirm chat history is completely gone.
 
 ### 4. Promptfoo AI Moderation Evaluation (Local)
 Runs **Promptfoo** against local Ollama + `gemma4:e4b` comparing `moderation_v1` vs `moderation_v2` (no paid external APIs or graders).
